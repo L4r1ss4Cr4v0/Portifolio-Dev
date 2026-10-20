@@ -2,11 +2,17 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { sendForm } from "@emailjs/browser";
 import ReCAPTCHA from "react-google-recaptcha";
+import { cn } from "@/lib/utils";
 import { CustomButton } from "./CustomButton";
+import { SubmitStatusIcon } from "./SubmitStatusIcon";
 
 type AlertState = { type: "error" | "success"; message: string } | null;
 
 export type FormStatus = "idle" | "error" | "success";
+
+// Tempo mínimo que o spinner fica na tela, para a animação não "piscar"
+// quando o envio é muito rápido
+const MIN_SPINNER_MS = 800;
 
 type CustomFormsProps = {
   onStatusChange?: (status: FormStatus) => void;
@@ -27,6 +33,7 @@ export default function CustomForms({ onStatusChange }: CustomFormsProps) {
   const [captchaError, setCaptchaError] = useState(false);
   const [alert, setAlert] = useState<AlertState>(null);
   const [sending, setSending] = useState(false);
+  const [result, setResult] = useState<"success" | "error" | null>(null);
 
   const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
   const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -38,6 +45,13 @@ export default function CustomForms({ onStatusChange }: CustomFormsProps) {
   useEffect(() => {
     onStatusChange?.(status);
   }, [status, onStatusChange]);
+
+  // O check / X some sozinho depois de alguns segundos
+  useEffect(() => {
+    if (!result) return;
+    const timer = setTimeout(() => setResult(null), 3500);
+    return () => clearTimeout(timer);
+  }, [result]);
 
   function getErrorMessage(error: { status?: number; text?: string }) {
     if (!error?.status) return t("contact.form.errors.network");
@@ -53,24 +67,41 @@ export default function CustomForms({ onStatusChange }: CustomFormsProps) {
 
     if (!captchaToken) {
       setCaptchaError(true);
+      setResult("error"); // mostra o X no botão (sem passar pelo spinner)
       return;
     }
 
+    setResult(null);
     setSending(true);
 
+    const startedAt = Date.now();
+
+    // Aguarda o tempo mínimo do spinner antes de mostrar o resultado
+    const showResult = (fn: () => void) =>
+      setTimeout(fn, Math.max(0, MIN_SPINNER_MS - (Date.now() - startedAt)));
+
+    const finish = () => {
+      setSending(false);
+      recaptchaRef.current?.reset();
+      setCaptchaToken(null);
+    };
+
     sendForm(serviceId, templateId, form.current!, { publicKey })
-      .then(() => {
-        setAlert({ type: "success", message: t("contact.form.success") });
-        form.current?.reset();
-      })
+      .then(() =>
+        showResult(() => {
+          setAlert({ type: "success", message: t("contact.form.success") });
+          setResult("success");
+          form.current?.reset();
+          finish();
+        }),
+      )
       .catch((error) => {
         console.error("Falha durante o envio do email:", error);
-        setAlert({ type: "error", message: getErrorMessage(error) });
-      })
-      .finally(() => {
-        setSending(false);
-        recaptchaRef.current?.reset();
-        setCaptchaToken(null);
+        showResult(() => {
+          setAlert({ type: "error", message: getErrorMessage(error) });
+          setResult("error");
+          finish();
+        });
       });
   }
 
@@ -78,11 +109,18 @@ export default function CustomForms({ onStatusChange }: CustomFormsProps) {
     <form className="space-y-6" ref={form} onSubmit={sendEmail}>
       {captchaError && (
         <p className=" text-red-500 text-center">
-          {t("contact.form.captchaError")}
+          {t("contact.form.errors.captchaError")}
         </p>
       )}
       {alert && (
-        <p className="text-green-600 text-center mb-8">{alert.message}</p>
+        <p
+          className={cn(
+            "text-center mb-8",
+            alert.type === "success" ? "text-green-600" : "text-red-600",
+          )}
+        >
+          {alert.message}
+        </p>
       )}
       <div className="grid sm:grid-cols-2 gap-4">
         <div className="space-y-2">
@@ -149,27 +187,25 @@ export default function CustomForms({ onStatusChange }: CustomFormsProps) {
           onExpired={() => setCaptchaToken(null)}
         />
       </div>
-      {captchaError ? (
-        <CustomButton
-          type="submit"
-          variant="glass"
-          className="border-red-600 text-red-600 after:bg-red-600"
-          label={t("contact.form.submitButton")}
-        />
-      ) : alert ? (
-        <CustomButton
-          type="submit"
-          variant="glass"
-          className="border-green-600 text-green-600 after:bg-green-600"
-          label={t("contact.form.submitButton")}
-        />
-      ) : (
-        <CustomButton
-          type="submit"
-          variant="glass"
-          label={t("contact.form.submitButton")}
-        />
-      )}
+
+      <CustomButton
+        type="submit"
+        variant="glass"
+        disabled={sending}
+        aria-busy={sending}
+        className={cn(
+          "disabled:cursor-not-allowed",
+          status === "error" && "border-red-600 text-red-600 after:bg-red-600",
+          status === "success" &&
+            "border-green-600 text-green-600 after:bg-green-600",
+        )}
+        label={t("contact.form.submitButton")}
+        icon={
+          sending || result ? (
+            <SubmitStatusIcon state={sending ? "loading" : result!} />
+          ) : undefined
+        }
+      />
     </form>
   );
 }

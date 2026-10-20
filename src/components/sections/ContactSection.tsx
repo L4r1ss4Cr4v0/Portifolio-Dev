@@ -2,10 +2,12 @@ import { motion } from "framer-motion";
 import { ParallaxTitle } from "../ParallaxTitle";
 import { GlassCard } from "../GlassCard";
 import { useTranslation } from "react-i18next";
+import { CustomButton } from "../CustomButton";
 import { contactInfo } from "@/lib/itens";
 import CustomForms, { type FormStatus } from "../CustomForms";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { Circle } from "lucide-react";
 import CircleShape from "../CircleShape";
 
 export function ContactSection() {
@@ -68,7 +70,7 @@ export function ContactSection() {
             transition={{ duration: 0.6 }}
             className="pos-absolute "
           >
-            {/* <CircleShape /> */}
+            <CircleShape />
             <GlassCard
               className={cn(
                 "p-8 z-50 transition-[border-color,box-shadow] duration-300",
