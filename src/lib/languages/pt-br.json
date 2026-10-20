@@ -144,7 +144,14 @@
       "messagePlaceholder": "Conte-me sobre a oportunidade...",
       "submitButton": "Enviar",
       "success": "Email enviado com sucesso!",
-      "captchaError": "Clique em 'Não sou um robô' antes de enviar"
+      "errors": {
+        "network": "Não foi possível conectar ao servidor. Verifique sua conexão com a internet e tente novamente.",
+        "tooManyRequests": "Muitas tentativas em pouco tempo. Aguarde alguns instantes e tente novamente.",
+        "invalidRequest": "Não foi possível validar sua solicitação. Confira os dados e tente novamente.",
+        "server": "Ocorreu um erro no servidor. Tente novamente em alguns instantes.",
+        "generic": "Não foi possível enviar sua mensagem. Tente novamente.",
+        "captchaError": "Clique em 'Não sou um robô' antes de enviar"
+      }
     }
   },
   "footer": {

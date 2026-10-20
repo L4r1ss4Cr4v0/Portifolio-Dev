@@ -142,7 +142,14 @@
       "messagePlaceholder": "Cuéntame sobre la oportunidad...",
       "submitButton": "Enviar",
       "success": "¡Correo electrónico enviado correctamente!",
-      "captchaError": "Marca 'No soy un robot' antes de enviar"
+      "errors": {
+        "network": "No se pudo conectar con el servidor. Verifica tu conexión a internet e inténtalo de nuevo.",
+        "tooManyRequests": "Demasiados intentos en poco tiempo. Espera unos instantes e inténtalo de nuevo.",
+        "invalidRequest": "No se pudo validar tu solicitud. Revisa los datos e inténtalo de nuevo.",
+        "server": "Ocurrió un error en el servidor. Inténtalo de nuevo en unos instantes.",
+        "generic": "No se pudo enviar tu mensaje. Inténtalo de nuevo.",
+        "captchaError": "Marca 'No soy un robot' antes de enviar"
+      }
     }
   },
   "footer": {

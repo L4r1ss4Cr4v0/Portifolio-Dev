@@ -141,8 +141,15 @@
       "messageLabel": "Message",
       "messagePlaceholder": "Tell me about the opportunity...",
       "submitButton": "Send",
-      "success": "Email sent successfully!",
-      "captchaError": "Please check 'I'm not a robot' before submitting"
+      "errors": {
+        "network": "Unable to connect to the server. Check your internet connection and try again.",
+        "tooManyRequests": "Too many attempts in a short time. Please wait a moment and try again.",
+        "invalidRequest": "We couldn't validate your request. Check your details and try again.",
+        "server": "A server error occurred. Please try again in a few moments.",
+        "generic": "Your message couldn't be sent. Please try again.",
+        "captchaError": "Please check 'I'm not a robot' before submitting"
+      },
+      "success": "Email sent successfully!"
     }
   },
   "footer": {
