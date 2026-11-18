@@ -96,6 +96,9 @@
     }
   },
   "projects": {
+    "mobilis": {
+      "description": "Mobilis is a web application designed to manage car rentals, allowing customers to request vehicles, track rental requests, and manage contracts online. The platform also provides features for companies and banks to register vehicles, perform financial assessments, and issue rental and credit agreements. "
+    },
     "structa": {
       "description": "Structa is a platform for managing requests and issues in school environments, bringing requests, voting, and issue tracking together in one centralized system. The platform promotes communication, transparency, and efficiency in resolving school-related issues."
     },

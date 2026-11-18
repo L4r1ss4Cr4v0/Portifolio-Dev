@@ -29,6 +29,20 @@ export const languages = [
 ];
 
 export const techsTagsColors = {
+  SQLite: "#003B57",
+  "React Native": "#61DAFB",
+  Geolocation: "#34A853",
+  "React Native Camera": "#61DAFB",
+  Express: "#000000",
+  Prisma: "#2D3748",
+  JavaScript: "#F7DF1E",
+  HTML: "#E34F26",
+  CSS: "#1572B6",
+  JSON: "#292929",
+  "Gemini API": "#8E75B2",
+  Bootstrap: "#7952B3",
+  jQuery: "#0769AD",
+
   React: "#61DAFB",
   TypeScript: "#3178C6",
   "Node.js": "#339933",
@@ -38,7 +52,6 @@ export const techsTagsColors = {
   "REST APIs": "#6B7280",
   "C#": "#68217A",
 
-  "React Native": "#61DAFB",
   Swift: "#F05138",
   Flutter: "#02569B",
   Kotlin: "#7F52FF",
@@ -54,6 +67,11 @@ export const techsTagsColors = {
   ChatGPT: "#10A37F",
   OpenAI: "#000000",
   n8n: "#EA4B71",
+  Supabase: "#3ECF8E",
+  Cloudinary: "#3448C5",
+  Java: "#ED8B00",
+  "Spring Boot": "#6DB33F",
+  "Spring Security": "#6DB33F",
 };
 
 export const skills = ["React", "TypeScript", "Node.js", "Python", "Docker"];
@@ -86,6 +104,23 @@ export const contactInfo = [
 
 export const projects = [
   {
+    key: "mobilis",
+    name: "Mobilis",
+    tech: [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Cloudinary",
+      "Java",
+      "Spring Boot",
+      "Spring Security",
+    ],
+    "placeholder-color": "from-red-500/20 to-pink-500/20",
+    image: "projects/mobilis.png",
+    link: "https://mobilis-frontend.vercel.app",
+    github: "https://github.com/L4r1ss4Cr4v0/Mobilis",
+  },
+  {
     key: "structa",
     name: "Structa",
     tech: [
@@ -108,7 +143,7 @@ export const projects = [
     tech: [
       "React Native",
       "Expo",
-      "Typescript",
+      "TypeScript",
       "Prisma",
       "SQLite",
       "React Native Geolocation",
@@ -122,7 +157,7 @@ export const projects = [
   {
     key: "weatherapp",
     name: "WeatherApp",
-    tech: ["React Native", "Typescript"],
+    tech: ["React Native", "TypeScript"],
     "placeholder-color": "from-violet-500/20 to-purple-500/20",
     link: null,
     image: "projects/weather-app.jpeg",
@@ -149,7 +184,7 @@ export const projects = [
   {
     key: "cinemust",
     name: "Cinemust",
-    tech: ["HTML", "CSS", "Javascript", "JSON"],
+    tech: ["HTML", "CSS", "JavaScript", "JSON"],
     "placeholder-color": "from-violet-500/20 to-purple-500/20",
     image: "projects/cinemust.png",
     github: "https://github.com/L4r1ss4Cr4v0/CineMust",
@@ -161,7 +196,7 @@ export const projects = [
     tech: [
       "HTML",
       "CSS",
-      "Javascript",
+      "JavaScript",
       "Node.js",
       "JSON",
       "Gemini API",

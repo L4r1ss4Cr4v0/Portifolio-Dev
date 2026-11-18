@@ -97,6 +97,9 @@
     }
   },
   "projects": {
+    "mobilis": {
+      "description": "O Mobilis é uma aplicação web para gerenciamento de aluguel de automóveis, permitindo que clientes solicitem veículos, acompanhem pedidos e gerenciem contratos de forma online. A plataforma também oferece recursos para empresas e bancos cadastrarem automóveis, realizarem análises financeiras e emitirem contratos de aluguel e crédito"
+    },
     "structa": {
       "description": "A Structa é uma plataforma para gestão de demandas e problemas no ambiente escolar, centralizando solicitações, votações e acompanhamento de ocorrências em um único sistema. A plataforma promove comunicação, transparência e eficiência na resolução de demandas."
     },
