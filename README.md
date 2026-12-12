@@ -322,5 +322,5 @@ O projeto é publicado na [Vercel](https://vercel.com/) a partir do repositório
 **Larissa Cravo Carvalho Câmara Santos** — Belo Horizonte, MG, Brasil
 
 - 📧 [larissacravoccamara@gmail.com](mailto:larissacravoccamara@gmail.com)
-- 💼 [LinkedIn](https://www.linkedin.com/in/larissa-cravo-carvalho-camara-santos-154b66306/)
+- 💼 [LinkedIn](https://www.linkedin.com/in/larissa-cravo/)
 - 🐙 [GitHub](https://github.com/L4r1ss4Cr4v0)

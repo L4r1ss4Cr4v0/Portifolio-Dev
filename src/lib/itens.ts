@@ -15,8 +15,7 @@ import {
 } from "lucide-react";
 
 export const EMAIL = "larissacravoccamara@gmail.com";
-export const LINKEDIN =
-  "https://www.linkedin.com/in/larissa-cravo-carvalho-camara-santos-154b66306/";
+export const LINKEDIN = "https://www.linkedin.com/in/larissa-cravo/";
 export const GITHUB = "https://github.com/L4r1ss4Cr4v0";
 export const WHATSAPP =
   "https://wa.me/5531982320889?text=Ol%C3%A1%2C%20vi%20seu%20portf%C3%B3lio";
